@@ -1,0 +1,96 @@
+[gd_scene load_steps=15 format=3 uid="uid://bevdy5neadsba"]
+
+[ext_resource type="Script" uid="uid://dlcbv783wqs47" path="res://character_body_3d.gd" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://cbptlauxfaejx" path="res://enemy.gd" id="2_fj7yv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
+sky_top_color = Color(0.30725, 0.360471, 0.934367, 1)
+sky_horizon_color = Color(0.366958, 0.677736, 0.970219, 1)
+sky_energy_multiplier = 6.56
+ground_bottom_color = Color(0.11994, 0.381593, 1, 1)
+ground_horizon_color = Color(0.639076, 0.783849, 1, 1)
+sun_curve = 0.344609
+
+[sub_resource type="Sky" id="Sky_f3sb7"]
+sky_material = SubResource("ProceduralSkyMaterial_gv5m4")
+
+[sub_resource type="Environment" id="Environment_fj7yv"]
+background_mode = 2
+sky = SubResource("Sky_f3sb7")
+ambient_light_energy = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gv5m4"]
+size = Vector3(1.99323, 0.0209961, 1.99554)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gv5m4"]
+albedo_color = Color(0.577531, 0.280937, 9.62615e-08, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f3sb7"]
+material = SubResource("StandardMaterial3D_gv5m4")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3sb7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
+albedo_color = Color(0.0692603, 0.414718, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fj7yv"]
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fj7yv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj7yv"]
+albedo_color = Color(1, 0.170896, 0.155261, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tlwt5"]
+material = SubResource("StandardMaterial3D_fj7yv")
+
+[node name="Wolrd" type="Node3D"]
+
+[node name="Env" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fj7yv")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0.0015564, 0, 0.00405884)
+shape = SubResource("BoxShape3D_gv5m4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+mesh = SubResource("PlaneMesh_f3sb7")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.64116, 0)
+script = ExtResource("1_f3sb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_f3sb7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("CapsuleMesh_fj7yv")
+
+[node name="Label3D" type="Label3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.29897, 0)
+billboard = 1
+text = "Player"
+font_size = 100
+
+[node name="Enemy" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.47096, 2.64813, 0)
+script = ExtResource("2_fj7yv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy"]
+shape = SubResource("CapsuleShape3D_fj7yv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy"]
+mesh = SubResource("CapsuleMesh_tlwt5")
+
+[node name="Label3D" type="Label3D" parent="Enemy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.29897, 0)
+billboard = 1
+text = "Enemigo"
+font_size = 100
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.914042, 0.40562, 0, -0.40562, 0.914042, -1.05105, 13.6972, 12.6433)
